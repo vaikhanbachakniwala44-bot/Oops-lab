@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+interface Operations {
+    void calculate(int a, int b, int c);
+}
+
+abstract class Result {
+    abstract void display();
+}
+
+class Calculate extends Result implements Operations {
+    int sum, product, largest, smallest;
+    double average;
+
+    public void calculate(int a, int b, int c) {
+        sum = a + b + c;
+        product = a * b * c;
+        average = sum / 3.0;
+
+        largest = Math.max(a, Math.max(b, c));
+        smallest = Math.min(a, Math.min(b, c));
+    }
+
+    void display() {
+        System.out.println("Sum = " + sum);
+        System.out.println("Average = " + average);
+        System.out.println("Product = " + product);
+        System.out.println("Largest = " + largest);
+        System.out.println("Smallest = " + smallest);
+    }
+}
+
+public class MainApp {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter three integers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        Calculate obj = new Calculate();
+        obj.calculate(a, b, c);
+        obj.display();
+
+        sc.close();
+    }
+}
